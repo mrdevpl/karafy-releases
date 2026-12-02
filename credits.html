@@ -20,6 +20,36 @@
       background-clip: text;
     }
   </style>
+  <!--
+    Analytics — same PostHog EU project the desktop app reports to, so site and app
+    events land side by side (download_click -> app_launched -> job_created).
+    Cookieless on purpose (persistence: memory): no cookies, no localStorage, so the
+    page needs no consent banner. Trade-off: a returning visitor counts as new.
+    phc_* is a public client-side project key, not a secret.
+  -->
+  <script src="https://eu-assets.i.posthog.com/static/array.js" defer></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (!window.posthog || typeof posthog.init !== 'function') return;
+      posthog.init('phc_no5KeCF5R2EJKAKUFCP3ES2b74ovfibguBu2WQxZZN52', {
+        api_host: 'https://eu.i.posthog.com',
+        persistence: 'memory',
+        autocapture: false,
+        capture_pageview: true,
+        // Everything below is off on purpose. Without these the project's remote config
+        // pulls extra bundles (surveys, dead-click autocapture, web vitals) and can render
+        // UI on the page — we only want page views and explicit clicks.
+        disable_session_recording: true,
+        disable_surveys: true,
+        capture_dead_clicks: false,
+        capture_performance: false,
+        advanced_disable_feature_flags: true,
+        // Stops the remote-config call itself. Without it the project's server-side
+        // settings still pull the dead-click bundle even though it's disabled here.
+        advanced_disable_decide: true
+      });
+    });
+  </script>
 </head>
 <body class="bg-gray-950 text-gray-100">
 
@@ -74,6 +104,13 @@
       a.href = email ? url + '?prefilled_email=' + encodeURIComponent(email) : url;
       a.className = 'block bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-5 py-2.5 rounded-xl transition';
       a.textContent = 'Buy ' + box.dataset.pack + ' credits';
+      // sendBeacon so the click survives navigating to Stripe.
+      a.addEventListener('click', () => {
+        try {
+          window.posthog?.capture?.('checkout_click', { product: 'credits_' + box.dataset.pack },
+            { transport: 'sendBeacon' });
+        } catch {}
+      });
       box.replaceChildren(a);
     });
   </script>
