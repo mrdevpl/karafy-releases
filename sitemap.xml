@@ -206,4 +206,22 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://karafy.app/start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/start/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/start/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/pl/start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/start/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/start/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/start/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>

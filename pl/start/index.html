@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jak zacząć z Karafy — film w minutę</title>
+  <meta name="description" content="Zobacz, jak zrobić pierwszą piosenkę karaoke w Karafy: dodaj piosenkę, poczekaj, odtwórz, popraw tekst i wyeksportuj do KFN, MP4 lub MP3+G." />
+
+  <link rel="canonical" href="https://karafy.app/pl/start/" />
+  <link rel="alternate" hreflang="en" href="https://karafy.app/start/" />
+  <link rel="alternate" hreflang="pl" href="https://karafy.app/pl/start/" />
+  <link rel="alternate" hreflang="x-default" href="https://karafy.app/start/" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+  <!--
+    Analytics — same PostHog EU project the desktop app reports to, so site and app
+    events land side by side (download_click -> app_launched -> job_created).
+    Cookieless on purpose (persistence: memory): no cookies, no localStorage, so the
+    page needs no consent banner. Trade-off: a returning visitor counts as new.
+    phc_* is a public client-side project key, not a secret.
+  -->
+  <script src="https://eu-assets.i.posthog.com/static/array.js" defer></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (!window.posthog || typeof posthog.init !== 'function') return;
+      posthog.init('phc_no5KeCF5R2EJKAKUFCP3ES2b74ovfibguBu2WQxZZN52', {
+        api_host: 'https://eu.i.posthog.com',
+        persistence: 'memory',
+        autocapture: false,
+        capture_pageview: true,
+        // Everything below is off on purpose. Without these the project's remote config
+        // pulls extra bundles (surveys, dead-click autocapture, web vitals) and can render
+        // UI on the page — we only want page views and explicit clicks.
+        disable_session_recording: true,
+        disable_surveys: true,
+        capture_dead_clicks: false,
+        capture_performance: false,
+        advanced_disable_feature_flags: true,
+        // Stops the remote-config call itself. Without it the project's server-side
+        // settings still pull the dead-click bundle even though it's disabled here.
+        advanced_disable_decide: true
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-950 text-gray-100">
+  <nav class="fixed top-0 w-full z-50 bg-gray-950/80 backdrop-blur border-b border-gray-800">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="/pl/" class="font-bold text-lg tracking-tight">Karafy</a>
+      <a href="/start/" class="text-sm text-gray-400 hover:text-white transition">EN</a>
+    </div>
+  </nav>
+  <main class="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <h1 class="text-4xl font-extrabold mb-4">Jak zacząć <span class="gradient-text">w minutę</span></h1>
+    <p class="text-gray-400 mb-8">Obejrzyj film, a potem zrób te same pięć kroków w aplikacji.</p>
+    <video src="/start-pl.mp4" poster="/start-pl-poster.jpg" controls playsinline preload="metadata"
+           class="rounded-xl border border-gray-800 w-full h-auto bg-black"></video>
+    <p class="text-xs text-gray-500 mt-2 mb-12">Muzyka: &bdquo;Good to Go&rdquo; &ndash; <a href="https://www.joshwoodward.com/" class="underline hover:text-gray-300">Josh Woodward</a> (CC BY 4.0).</p>
+    <div class="space-y-10 text-gray-300 leading-relaxed">
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-3">Pięć kroków</h2>
+        <ol class="list-decimal pl-6 space-y-4">
+          <li><strong>Dodaj piosenkę.</strong> Kliknij <strong>📂 Z pliku lokalnego</strong> i wybierz plik audio lub wideo albo po prostu przeciągnij plik na okno Karafy. Tytuł i wykonawca uzupełnią się same.</li>
+          <li><strong>Wybierz, gdzie ma powstać, i kliknij Generuj.</strong> <strong>Lokalnie</strong> działa na Twoim komputerze. <strong>Chmura</strong> zużywa kredyt i daje czystszy podkład oraz dokładniejszy tekst.</li>
+          <li><strong>Poczekaj kilka minut.</strong> Karafy usuwa wokal i synchronizuje tekst. Nie zamykaj aplikacji; w tym czasie możesz z niej korzystać.</li>
+          <li><strong>Odtwórz.</strong> Kliknij gotową piosenkę, a potem <strong>▶ Odtwórz</strong>.</li>
+          <li><strong>Popraw i wyeksportuj.</strong> <strong>✎ Edytuj tekst</strong> poprawia słowo albo czas. Eksportuj do KFN, MP4 lub MP3+G dla innych programów karaoke; plik LRC zapisuje się też w folderze piosenki.</li>
+        </ol>
+      </section>
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-3">Coś nie działa?</h2>
+        <p>Kliknij <strong>Zgłoś opinię</strong> w aplikacji albo napisz na <a href="mailto:support@karafy.app" class="text-purple-400 hover:text-purple-300 underline">support@karafy.app</a>. Więcej szczegółów w <a href="/pl/jak-zrobic-karaoke.html" class="text-purple-400 hover:text-purple-300 underline">pełnym poradniku</a>.</p>
+      </section>
+      <section class="text-center pt-4">
+        <a href="https://github.com/mrdevpl/karafy-releases/releases/latest/download/Karafy-win-Setup.exe" class="inline-block bg-purple-600 hover:bg-purple-500 text-white font-semibold px-6 py-3 rounded-lg transition">Pobierz Karafy na Windows</a>
+        <p class="text-sm text-gray-500 mt-2">Pierwsze 3 piosenki za darmo.</p>
+      </section>
+    </div>
+  </main>
+
+  <footer class="border-t border-gray-800 py-10 px-6 text-center text-sm text-gray-400">
+    <p class="mb-2">Karafy · Windows 10/11 · Made with ❤️ and Whisper AI</p>
+    <p class="mb-2">
+      <a href="/pl/terms.html" class="hover:text-white transition">Regulamin</a>
+      <span class="text-gray-600 mx-2">·</span>
+      <a href="/pl/refunds.html" class="hover:text-white transition">Zwroty</a>
+      <span class="text-gray-600 mx-2">·</span>
+      <a href="/pl/privacy.html" class="hover:text-white transition">Prywatność</a>
+      <span class="text-gray-600 mx-2">·</span>
+      <a href="/start/" hreflang="en" class="hover:text-white transition">English</a>
+    </p>
+    <p class="mb-2">
+      Pomoc: <a href="mailto:support@karafy.app" class="hover:text-white transition">support@karafy.app</a>
+      <span class="text-gray-600 mx-2">·</span>
+      Naruszenia praw autorskich: <a href="mailto:copyright@karafy.app" class="hover:text-white transition">copyright@karafy.app</a>
+    </p>
+    <p class="text-gray-500">GemuStudio Krzysztof Owsiany · Oporówko 10, 64-120 Krzemieniewo · NIP 686-154-98-83 · Płatności obsługuje Stripe</p>
+  </footer>
+  <script>
+    document.addEventListener('click', e => {
+      const link = e.target.closest && e.target.closest('a[href*="Karafy-win-Setup.exe"]');
+      if (!link) return;
+      try {
+        window.posthog?.capture?.('download_click',
+          { page: location.pathname, lang: document.documentElement.lang }, { transport: 'sendBeacon' });
+      } catch {}
+    });
+  </script>
+</body>
+</html>
