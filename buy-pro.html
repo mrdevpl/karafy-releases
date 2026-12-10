@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Karafy Pro — checkout</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script src="/pro-price.js"></script>
+  <style>body { font-family: sans-serif; background: #030712; color: #d1d5db; text-align: center; padding-top: 20vh; } a { color: #c084fc; }</style>
+</head>
+<body>
+  <!-- The app opens this page instead of a Stripe link, so the price can change without an app release. -->
+  <p>Opening the secure payment page…</p>
+  <p><a id="go" href="https://karafy.app/#pricing">Click here if nothing happens</a></p>
+  <script>
+    // The app adds ?prefilled_email=... so the purchase lands on the buyer's existing credit balance.
+    var email = new URLSearchParams(location.search).get('prefilled_email');
+    var url = email ? KarafyPro.checkout + '?prefilled_email=' + encodeURIComponent(email) : KarafyPro.checkout;
+    document.getElementById('go').href = url;
+    location.replace(url);
+  </script>
+</body>
+</html>

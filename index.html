@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/pro-price.js"></script>
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .gradient-text {
@@ -129,7 +130,7 @@
     <div class="max-w-3xl mx-auto">
       <div class="inline-flex items-center gap-2 bg-purple-900/40 border border-purple-700/40 rounded-full px-4 py-1.5 text-sm text-purple-300 mb-8">
         <span class="w-2 h-2 bg-purple-400 rounded-full animate-pulse" aria-hidden="true"></span>
-        <span id="hero-version">Beta — Pro is $19.99 one-time, and the price stays yours forever</span>
+        <span id="hero-version" data-pro-regular="Beta — Pro is $29.99 one-time, and the price stays yours forever">Beta — Early Bird: Pro is $19.99 one-time until January 31, then $29.99</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl font-extrabold leading-[1.15] mb-5 text-balance">
@@ -367,8 +368,8 @@
         <div class="bg-gradient-to-br from-purple-900/60 to-pink-900/30 border border-purple-700/60 rounded-2xl p-8 text-left relative flex flex-col">
           <div class="absolute top-4 right-4 text-xs bg-purple-600 px-2.5 py-1 rounded-full font-medium">Lifetime</div>
           <div class="text-xl font-bold mb-1">Pro</div>
-          <div class="text-3xl font-extrabold mb-2">$19.99 <span class="text-lg text-gray-400 font-normal">once</span></div>
-          <div class="text-xs text-yellow-400 font-medium mb-4">⚡ Beta price — it will go up after the beta</div>
+          <div class="text-3xl font-extrabold mb-2"><span data-pro-regular="$29.99">$19.99</span> <span class="text-lg text-gray-400 font-normal">once</span></div>
+          <div class="text-xs text-yellow-400 font-medium mb-4" data-pro-regular="">⚡ Early Bird price until January 31 — then $29.99</div>
           <ul class="space-y-3 text-sm text-gray-300 flex-1">
             <li class="flex gap-2"><span class="text-green-400" aria-hidden="true">✓</span> Unlimited <strong>local</strong> processing</li>
             <li class="flex gap-2"><span class="text-green-400" aria-hidden="true">✓</span> All AI models (large, turbo)</li>
@@ -494,7 +495,7 @@
 
         <details class="bg-gray-900 border border-gray-800 rounded-xl p-5">
           <summary class="font-semibold cursor-pointer">Is there a refund?</summary>
-          <p class="text-gray-400 text-sm mt-3">Yes. The free tier lets you make 3 songs before paying anything. Pro: a full refund within 14 days, no reason needed. Credit packs: a full refund within 14 days if you haven't used any credit from the pack. See the <a href="/refunds.html" class="text-purple-400 hover:text-purple-300 underline">Refund Policy</a>.</p>
+          <p class="text-gray-400 text-sm mt-3">Yes. The free tier lets you make 3 songs before paying anything. Pro: a full refund within 14 days, no reason needed, minus $0.40 for each cloud credit from Pro you have used. Credit packs: a full refund within 14 days if you haven't used any credit from the pack. See the <a href="/refunds.html" class="text-purple-400 hover:text-purple-300 underline">Refund Policy</a>.</p>
         </details>
 
       </div>
@@ -557,7 +558,7 @@
     // A test-mode link looks the same but takes no real payment.
     // Leave empty until the store is approved and actually accepting charges.
     // Empty = the pricing cards keep the "buy inside the app" note instead of a dead button.
-    const CHECKOUT = { pro: 'https://buy.stripe.com/aFaeVcbkI0Kwcm30bU0co00', credits: '/credits.html' };
+    const CHECKOUT = { pro: KarafyPro.checkout, credits: '/credits.html' };
 
     // sendBeacon so a click that navigates away can't be lost in the batch queue.
     function track(event, props) {
@@ -587,7 +588,7 @@
 
     trackDownloadClicks();
 
-    renderBuyButton('buy-pro', CHECKOUT.pro, 'Buy Pro — $19.99', 'bg-purple-600 hover:bg-purple-500');
+    renderBuyButton('buy-pro', CHECKOUT.pro, 'Buy Pro — $' + KarafyPro.price, 'bg-purple-600 hover:bg-purple-500');
     renderBuyButton('buy-credits', CHECKOUT.credits, 'Buy credits', 'bg-indigo-600 hover:bg-indigo-500');
 
     function setDownloadLinks(url) {

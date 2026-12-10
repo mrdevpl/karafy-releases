@@ -32,6 +32,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
 
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/pro-price.js"></script>
   <style>
     body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
     .gradient-text {
@@ -130,7 +131,7 @@
     <div class="max-w-3xl mx-auto">
       <div class="inline-flex items-center gap-2 bg-purple-900/40 border border-purple-700/40 rounded-full px-4 py-1.5 text-sm text-purple-300 mb-8">
         <span class="w-2 h-2 bg-purple-400 rounded-full animate-pulse" aria-hidden="true"></span>
-        <span id="hero-version">Beta — Pro kosztuje 19,99 $ jednorazowo, a cena zostaje z Tobą na zawsze</span>
+        <span id="hero-version" data-pro-regular="Beta — Pro kosztuje 29,99 $ jednorazowo, a cena zostaje z Tobą na zawsze">Beta — Early Bird: Pro za 19,99 $ jednorazowo do 31 stycznia, potem 29,99 $</span>
       </div>
 
       <h1 class="text-4xl sm:text-5xl font-extrabold leading-[1.15] mb-5 text-balance">
@@ -369,8 +370,8 @@
         <div class="bg-gradient-to-br from-purple-900/60 to-pink-900/30 border border-purple-700/60 rounded-2xl p-8 text-left relative flex flex-col">
           <div class="absolute top-4 right-4 text-xs bg-purple-600 px-2.5 py-1 rounded-full font-medium">Dożywotni</div>
           <div class="text-xl font-bold mb-1">Pro</div>
-          <div class="text-3xl font-extrabold mb-2">19,99 $ <span class="text-lg text-gray-400 font-normal">raz</span></div>
-          <div class="text-xs text-yellow-400 font-medium mb-4">⚡ Cena na czas bety — po becie wzrośnie</div>
+          <div class="text-3xl font-extrabold mb-2"><span data-pro-regular="29,99 $">19,99 $</span> <span class="text-lg text-gray-400 font-normal">raz</span></div>
+          <div class="text-xs text-yellow-400 font-medium mb-4" data-pro-regular="">⚡ Cena Early Bird do 31 stycznia — potem 29,99 $</div>
           <ul class="space-y-3 text-sm text-gray-300 flex-1">
             <li class="flex gap-2"><span class="text-green-400" aria-hidden="true">✓</span> Nielimitowane przetwarzanie <strong>lokalne</strong></li>
             <li class="flex gap-2"><span class="text-green-400" aria-hidden="true">✓</span> Wszystkie modele AI (large, turbo)</li>
@@ -497,7 +498,7 @@
 
         <details class="bg-gray-900 border border-gray-800 rounded-xl p-5">
           <summary class="font-semibold cursor-pointer">Czy mogę dostać zwrot pieniędzy?</summary>
-          <p class="text-gray-400 text-sm mt-3">Tak. Darmowa wersja pozwala zrobić 3 utwory, zanim cokolwiek zapłacisz. Pro: pełny zwrot w ciągu 14 dni, bez podawania przyczyny. Pakiety kredytów: pełny zwrot w ciągu 14 dni, jeśli nie wykorzystano żadnego kredytu z pakietu. Szczegóły w <a href="/pl/refunds.html" class="text-purple-400 hover:text-purple-300 underline">Polityce zwrotów</a>.</p>
+          <p class="text-gray-400 text-sm mt-3">Tak. Darmowa wersja pozwala zrobić 3 utwory, zanim cokolwiek zapłacisz. Pro: pełny zwrot w ciągu 14 dni, bez podawania przyczyny, pomniejszony o 0,40 $ za każdy wykorzystany kredyt chmurowy z Pro. Pakiety kredytów: pełny zwrot w ciągu 14 dni, jeśli nie wykorzystano żadnego kredytu z pakietu. Szczegóły w <a href="/pl/refunds.html" class="text-purple-400 hover:text-purple-300 underline">Polityce zwrotów</a>.</p>
         </details>
 
       </div>
@@ -560,7 +561,7 @@
     // Link z trybu testowego wygląda tak samo, ale nie przyjmuje prawdziwej płatności.
     // Zostaw puste, dopóki sklep nie zostanie zatwierdzony i nie zacznie przyjmować wpłat.
     // Puste = w cenniku zostaje notka „zakup w aplikacji" zamiast martwego przycisku.
-    const CHECKOUT = { pro: 'https://buy.stripe.com/aFaeVcbkI0Kwcm30bU0co00', credits: '/credits.html' };
+    const CHECKOUT = { pro: KarafyPro.checkout, credits: '/credits.html' };
 
     // sendBeacon, żeby kliknięcie prowadzące do nawigacji nie zginęło w kolejce paczek.
     function track(event, props) {
@@ -590,7 +591,7 @@
 
     trackDownloadClicks();
 
-    renderBuyButton('buy-pro', CHECKOUT.pro, 'Kup Pro — 19,99 $', 'bg-purple-600 hover:bg-purple-500');
+    renderBuyButton('buy-pro', CHECKOUT.pro, 'Kup Pro — ' + KarafyPro.price.replace('.', ',') + ' $', 'bg-purple-600 hover:bg-purple-500');
     renderBuyButton('buy-credits', CHECKOUT.credits, 'Kup kredyty', 'bg-indigo-600 hover:bg-indigo-500');
 
     function setDownloadLinks(url) {
