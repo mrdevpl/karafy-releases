@@ -62,9 +62,93 @@
     "publisher": { "@type": "Organization", "name": "GemuStudio Krzysztof Owsiany" },
     "offers": [
       { "@type": "Offer", "name": "Darmowy", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Pro Dożywotni", "price": "19.99", "priceCurrency": "USD" }
+      { "@type": "Offer", "name": "Pro Dożywotni (Early Bird)", "price": "19.99", "priceCurrency": "USD", "priceValidUntil": "2027-02-28" },
+      { "@type": "Offer", "name": "Pro Dożywotni", "price": "29.99", "priceCurrency": "USD", "validFrom": "2027-03-01" },
+      { "@type": "Offer", "name": "50 kredytów w chmurze", "price": "19.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "200 kredytów w chmurze", "price": "59.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "500 kredytów w chmurze", "price": "129.99", "priceCurrency": "USD" }
     ]
   }
+  </script>
+  <script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Czy działa z polskimi piosenkami?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Model transkrypcji obsługuje polski wraz z około setką innych języków. Najlepiej radzi sobie z wyraźnym wokalem, a wszystko, co mu umknie, poprawisz ręcznie we wbudowanym edytorze."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy potrzebuję mocnego komputera albo karty graficznej?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wystarczy dowolny komputer z Windows 10/11. Szybszy procesor oznacza głównie krótszy czas przetwarzania — a jeśli komputer jest wolny, całą pracę może wykonać tryb chmury."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy potrzebuję internetu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tylko po to, żeby pobrać tekst utworu — oraz samo audio, jeśli zaczynasz od linku zamiast od własnego pliku. Transkrypcja i separacja wokalu liczą się lokalnie na Twoim komputerze, chyba że świadomie włączysz tryb chmury."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czym otworzyć plik KFN?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KFN to format odtwarzaczy zgodnych z KaraFun. Karafy eksportuje też MP3+G (CD+G) pod sprzęt karaoke, MP4 pod dowolny odtwarzacz wideo oraz LRC dla aplikacji pokazujących zsynchronizowany tekst. Więcej o konwersji MP3 do KFN →"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czym różni się tryb lokalny od chmury?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Lokalny jest darmowy i prywatny, ale ogranicza go Twój sprzęt. Chmura jest szybsza, korzysta z większych modeli i dodaje korektę tekstu przez AI — kosztuje kredyty, a audio trafia na serwer tylko w tym trybie."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czego mogę użyć jako źródła utworu?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Dowolnego pliku audio lub wideo z dysku — MP3, WAV, FLAC, M4A, OGG, MP4, MKV — albo wklejonego linku. Niezależnie od wyboru, za prawa do tej muzyki odpowiadasz Ty; patrz niżej."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mogę wykorzystywać gotowe pliki komercyjnie?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karafy jest narzędziem — to Ty odpowiadasz za prawa do muzyki, którą przetwarzasz. Do użytku prywatnego zwykle nie ma problemu; odtwarzanie publiczne lub komercyjne wymaga zgody właścicieli praw zgodnie z przepisami w Twoim kraju."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows blokuje instalator. Co mogę zrobić?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karafy nie ma jeszcze podpisu cyfrowego. SmartScreen pozwala przejść dalej przez Więcej informacji → Uruchom mimo to, ale Smart App Control w Windows 11 nie ma takiej opcji. Zobacz pomoc w instalacji."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Czy mogę dostać zwrot pieniędzy?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tak. Darmowa wersja pozwala zrobić 3 utwory, zanim cokolwiek zapłacisz. Pro: pełny zwrot w ciągu 14 dni, bez podawania przyczyny, pomniejszony o 0,40 $ za każdy wykorzystany kredyt chmurowy z Pro. Pakiety kredytów: pełny zwrot w ciągu 14 dni, jeśli nie wykorzystano żadnego kredytu z pakietu. Szczegóły w Polityce zwrotów."
+      }
+    }
+  ]
+}
   </script>
 
   <!--
@@ -176,7 +260,7 @@
     <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 text-center">
       <div>
         <div class="text-2xl font-bold mb-1">Płacisz raz</div>
-        <p class="text-gray-400 text-sm">Jednorazowa licencja za 19,99 $, a nie miesięczny abonament. Kupione kredyty nigdy nie wygasają.</p>
+        <p class="text-gray-400 text-sm" data-pro-regular="Jednorazowa licencja za 29,99 $, a nie miesięczny abonament. Kupione kredyty nigdy nie wygasają.">Jednorazowa licencja za 19,99 $, a nie miesięczny abonament. Kupione kredyty nigdy nie wygasają.</p>
       </div>
       <div>
         <div class="text-2xl font-bold mb-1">Twoje pliki, Twój dysk</div>

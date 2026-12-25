@@ -13,12 +13,10 @@ window.KarafyPro = (function () {
 
 // After the switch: an element with data-pro-regular shows that text instead,
 // or disappears when the attribute is empty (e.g. the "until February 28" badge).
+// The JSON-LD offers carry both prices with their dates, so bots that skip JS stay right.
 document.addEventListener('DOMContentLoaded', function () {
   if (KarafyPro.earlyBird) return;
   document.querySelectorAll('[data-pro-regular]').forEach(function (el) {
     if (el.dataset.proRegular === '') el.remove(); else el.textContent = el.dataset.proRegular;
-  });
-  document.querySelectorAll('script[type="application/ld+json"]').forEach(function (s) {
-    s.textContent = s.textContent.replace('"price": "19.99"', '"price": "29.99"');
   });
 });

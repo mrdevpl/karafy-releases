@@ -1,0 +1,43 @@
+# Karafy
+
+> Karafy is a Windows desktop app that turns a song into a karaoke file with word-by-word synced lyrics. It separates the vocals from the music, transcribes the lyrics with AI on your own PC, and exports KFN, MP4, MP3+G (CD+G) and LRC files. It is meant for singing at home. One-time price, no subscription.
+
+- Platform: Windows 10 and Windows 11 (64-bit). No graphics card needed. No Mac, Linux or mobile version.
+- Input: an audio or video file you already have (MP3, WAV, FLAC, M4A, OGG, MP4, MKV) or a pasted link. The user is responsible for holding the rights to the music.
+- Output: KFN with the original track plus a second KFN with a clean instrumental, MP4 video, MP3+G for karaoke machines, LRC for synced-lyrics apps.
+- Languages: the transcription model handles around 100 languages, including English and Polish. A built-in editor fixes lyrics and timing by hand.
+- Privacy: in local mode the audio never leaves the computer and no account is needed. Cloud mode is opt-in: faster, larger models, AI lyrics correction, billed in credits.
+- Download: https://github.com/mrdevpl/karafy-releases/releases/latest/download/Karafy-win-Setup.exe (installs per user, updates itself in the background)
+- Support: support@karafy.app
+
+## Pricing (USD)
+
+- Free: 3 songs, one-time, local processing, base and small AI models, "Made with Karafy" watermark on preview frames.
+- Pro Lifetime: $19.99 once (Early Bird, until 28 February 2027), then $29.99 once. Unlimited local processing, all AI models, no watermark, 20 cloud credits included, all future updates.
+- Cloud credit packs: 50 credits $19.99, 200 credits $59.99, 500 credits $129.99. One credit makes one song in the cloud. Credits never expire and do not require Pro.
+- Refunds: Pro within 14 days, minus $0.40 per cloud credit from Pro already used; credit packs within 14 days if unused.
+
+## Guides
+
+- [How to make karaoke from a song on your PC](https://karafy.app/how-to-make-karaoke.html)
+- [Karaoke software for PC: karaoke at home on Windows](https://karafy.app/karaoke-software-for-pc.html)
+- [MP3 to KFN converter](https://karafy.app/mp3-to-kfn.html)
+- [How to remove vocals from a song for karaoke](https://karafy.app/remove-vocals-for-karaoke.html)
+- [Song not in your karaoke catalog? Make the track yourself](https://karafy.app/song-not-in-karaoke-catalog.html)
+- [Windows blocks the installer: how to fix it](https://karafy.app/install-help.html)
+
+## Policies
+
+- [Pricing and FAQ](https://karafy.app/#faq)
+- [Cloud credits](https://karafy.app/credits.html)
+- [Refund policy](https://karafy.app/refunds.html)
+- [Privacy policy](https://karafy.app/privacy.html)
+- [Terms of service](https://karafy.app/terms.html)
+
+## Optional
+
+- [Polish version of the site](https://karafy.app/pl/)
+- [Jak zrobić karaoke z piosenki na komputerze](https://karafy.app/pl/jak-zrobic-karaoke.html)
+- [Program do karaoke na komputer](https://karafy.app/pl/program-do-karaoke-na-komputer.html)
+- [Konwerter MP3 do KFN](https://karafy.app/pl/mp3-do-kfn.html)
+- [Jak usunąć wokal z piosenki](https://karafy.app/pl/usuwanie-wokalu-z-piosenki.html)

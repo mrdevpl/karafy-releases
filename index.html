@@ -62,9 +62,93 @@
     "publisher": { "@type": "Organization", "name": "GemuStudio Krzysztof Owsiany" },
     "offers": [
       { "@type": "Offer", "name": "Free", "price": "0", "priceCurrency": "USD" },
-      { "@type": "Offer", "name": "Pro Lifetime", "price": "19.99", "priceCurrency": "USD" }
+      { "@type": "Offer", "name": "Pro Lifetime (Early Bird)", "price": "19.99", "priceCurrency": "USD", "priceValidUntil": "2027-02-28" },
+      { "@type": "Offer", "name": "Pro Lifetime", "price": "29.99", "priceCurrency": "USD", "validFrom": "2027-03-01" },
+      { "@type": "Offer", "name": "50 cloud credits", "price": "19.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "200 cloud credits", "price": "59.99", "priceCurrency": "USD" },
+      { "@type": "Offer", "name": "500 cloud credits", "price": "129.99", "priceCurrency": "USD" }
     ]
   }
+  </script>
+  <script type="application/ld+json" id="faq-ld">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Which languages does it work with?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "The transcription model handles around 100 languages, English and Polish included. Accuracy is best on clear vocals; for anything tricky the built-in editor lets you fix lines by hand."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need a powerful PC or a graphics card?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any Windows 10/11 machine will run it. A faster CPU mainly means shorter processing times — and if your PC is slow, cloud mode does the heavy lifting instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I need an internet connection?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only to fetch the lyrics, and to pull the audio when you start from a link instead of your own file. The transcription and vocal separation run locally on your machine unless you deliberately switch to cloud mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can open a KFN file?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "KFN is the format used by KaraFun-compatible players. Karafy also exports MP3+G (CD+G) for karaoke hardware, MP4 for any video player, and LRC for apps that show synced lyrics. More about MP3 to KFN →"
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What's the difference between local and cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Local is free and private but bound by your hardware. Cloud is faster, uses larger models and adds AI lyrics correction — it costs credits, and audio is sent to the server for processing only in that mode."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What can I use as the source track?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any audio or video file on your disk — MP3, WAV, FLAC, M4A, OGG, MP4, MKV — or a link you paste. Whichever you choose, holding the rights to that music is your responsibility; see below."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the results commercially?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karafy is a tool — you are responsible for holding the rights to the music you process. For personal and private use it's generally fine; public performance or commercial use needs clearance from the rights holders in your country."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Windows blocks the installer. What can I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Karafy isn't code-signed yet. SmartScreen lets you continue with More info → Run anyway, but Smart App Control on Windows 11 has no such option. See the installation help."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a refund?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. The free tier lets you make 3 songs before paying anything. Pro: a full refund within 14 days, no reason needed, minus $0.40 for each cloud credit from Pro you have used. Credit packs: a full refund within 14 days if you haven't used any credit from the pack. See the Refund Policy."
+      }
+    }
+  ]
+}
   </script>
 
   <!--
@@ -175,7 +259,7 @@
     <div class="max-w-5xl mx-auto grid sm:grid-cols-3 gap-8 text-center">
       <div>
         <div class="text-2xl font-bold mb-1">Pay once</div>
-        <p class="text-gray-400 text-sm">A one-time $19.99 licence, not a monthly plan. Credits you buy never expire.</p>
+        <p class="text-gray-400 text-sm" data-pro-regular="A one-time $29.99 licence, not a monthly plan. Credits you buy never expire.">A one-time $19.99 licence, not a monthly plan. Credits you buy never expire.</p>
       </div>
       <div>
         <div class="text-2xl font-bold mb-1">Your files, your disk</div>
