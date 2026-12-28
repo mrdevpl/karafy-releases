@@ -25,6 +25,9 @@
 - [MP3 to KFN converter](https://karafy.app/mp3-to-kfn.html)
 - [How to remove vocals from a song for karaoke](https://karafy.app/remove-vocals-for-karaoke.html)
 - [Song not in your karaoke catalog? Make the track yourself](https://karafy.app/song-not-in-karaoke-catalog.html)
+- [Karaoke on your TV](https://karafy.app/karaoke-on-tv.html)
+- [Backing track for singing practice](https://karafy.app/backing-track-for-singing-practice.html)
+- [LRC files: synced lyrics for a song](https://karafy.app/lrc-file-synced-lyrics.html)
 - [Windows blocks the installer: how to fix it](https://karafy.app/install-help.html)
 
 ## Policies
@@ -43,3 +46,6 @@
 - [Program do karaoke na komputer](https://karafy.app/pl/program-do-karaoke-na-komputer.html)
 - [Konwerter MP3 do KFN](https://karafy.app/pl/mp3-do-kfn.html)
 - [Jak usunąć wokal z piosenki](https://karafy.app/pl/usuwanie-wokalu-z-piosenki.html)
+- [Karaoke na telewizorze](https://karafy.app/pl/karaoke-na-telewizorze.html)
+- [Podkład do nauki śpiewu](https://karafy.app/pl/podklad-do-nauki-spiewu.html)
+- [Plik LRC: tekst zsynchronizowany z piosenką](https://karafy.app/pl/plik-lrc-tekst-piosenki.html)

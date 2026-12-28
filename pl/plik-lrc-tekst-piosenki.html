@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Plik LRC: jak zrobić tekst piosenki zsynchronizowany z muzyką | Karafy</title>
+  <meta name="description" content="Czym jest plik LRC, jakie programy pokazują z niego tekst w rytm muzyki i jak zrobić LRC do własnej piosenki automatycznie, bez ręcznego wpisywania czasów." />
+
+  <link rel="canonical" href="https://karafy.app/pl/plik-lrc-tekst-piosenki.html" />
+  <link rel="alternate" hreflang="en" href="https://karafy.app/lrc-file-synced-lyrics.html" />
+  <link rel="alternate" hreflang="pl" href="https://karafy.app/pl/plik-lrc-tekst-piosenki.html" />
+  <link rel="alternate" hreflang="x-default" href="https://karafy.app/lrc-file-synced-lyrics.html" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+    body { font-family: 'Inter', sans-serif; }
+    .gradient-text {
+      background: linear-gradient(135deg, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+  </style>
+  <!--
+    Analytics — same PostHog EU project the desktop app reports to, so site and app
+    events land side by side (download_click -> app_launched -> job_created).
+    Cookieless on purpose (persistence: memory): no cookies, no localStorage, so the
+    page needs no consent banner. Trade-off: a returning visitor counts as new.
+    phc_* is a public client-side project key, not a secret.
+  -->
+  <script src="https://eu-assets.i.posthog.com/static/array.js" defer></script>
+  <script>
+    window.addEventListener('load', function () {
+      if (!window.posthog || typeof posthog.init !== 'function') return;
+      posthog.init('phc_no5KeCF5R2EJKAKUFCP3ES2b74ovfibguBu2WQxZZN52', {
+        api_host: 'https://eu.i.posthog.com',
+        persistence: 'memory',
+        autocapture: false,
+        capture_pageview: true,
+        // Everything below is off on purpose. Without these the project's remote config
+        // pulls extra bundles (surveys, dead-click autocapture, web vitals) and can render
+        // UI on the page — we only want page views and explicit clicks.
+        disable_session_recording: true,
+        disable_surveys: true,
+        capture_dead_clicks: false,
+        capture_performance: false,
+        advanced_disable_feature_flags: true,
+        // Stops the remote-config call itself. Without it the project's server-side
+        // settings still pull the dead-click bundle even though it's disabled here.
+        advanced_disable_decide: true
+      });
+    });
+  </script>
+</head>
+<body class="bg-gray-950 text-gray-100">
+
+  <!-- Nav -->
+  <nav class="fixed top-0 w-full z-50 bg-gray-950/80 backdrop-blur border-b border-gray-800">
+    <div class="max-w-3xl mx-auto px-6 h-14 flex items-center justify-between">
+      <a href="/pl/" class="font-bold text-lg tracking-tight">Karafy</a>
+      <a href="/lrc-file-synced-lyrics.html" class="text-sm text-gray-400 hover:text-white transition">EN</a>
+    </div>
+  </nav>
+
+  <main class="max-w-3xl mx-auto px-6 pt-28 pb-24">
+    <h1 class="text-4xl font-extrabold mb-4">Plik LRC: <span class="gradient-text">tekst zsynchronizowany z piosenką</span></h1>
+    <p class="text-gray-400 mb-12">Czym jest plik LRC i jak zrobić go do własnej piosenki bez ręcznego wpisywania czasów.</p>
+
+    <div class="space-y-10 text-gray-300 leading-relaxed">
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-3">Czym jest plik LRC</h2>
+        <p>LRC to zwykły plik tekstowy z tekstem piosenki, w którym każda linijka ma znacznik czasu. Odtwarzacz czyta te czasy i pokazuje bieżącą linijkę w rytm muzyki. Plik ma zwykle tę samą nazwę co piosenka, np. <code>Piosenka.mp3</code> i <code>Piosenka.lrc</code>.</p>
+        <pre class="bg-gray-900 border border-gray-800 rounded-xl p-4 mt-3 text-sm overflow-x-auto"><code>[ti:Tytuł]
+[ar:Wykonawca]
+
+[00:12.40]Pierwsza linijka tekstu
+[00:16.85]Druga linijka tekstu</code></pre>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-3">Gdzie przyda się LRC</h2>
+        <ul class="list-disc pl-6 space-y-1">
+          <li>W odtwarzaczach muzyki, które pokazują tekst w trakcie słuchania (na komputerze i na telefonie). Wiele z nich odczytuje plik LRC leżący obok piosenki.</li>
+          <li>W odtwarzaczach MP3 z ekranem, które obsługują teksty.</li>
+          <li>Jako punkt wyjścia do własnych napisów albo filmu z tekstem.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-3">Jak zrobić LRC automatycznie</h2>
+        <ol class="list-decimal pl-6 space-y-4">
+          <li><strong>Dodaj piosenkę do <a href="/pl/" class="text-purple-400 hover:text-purple-300 underline">Karafy</a>.</strong> Program oddziela wokal od muzyki i odczytuje tekst razem z czasem każdego słowa.</li>
+          <li><strong>Tekst zostaje sprawdzony.</strong> Wynik jest porównywany z opublikowanym tekstem piosenki, żeby poprawić źle usłyszane słowa.</li>
+          <li><strong>Plik LRC zapisuje się sam</strong> w folderze piosenki. W Karafy kliknij „Otwórz folder”, żeby go znaleźć.</li>
+          <li><strong>Popraw, jeśli trzeba.</strong> Zapis w edytorze tekstu od razu aktualizuje plik LRC.</li>
+        </ol>
+        <figure class="mt-6">
+          <img src="/img/guides/lyrics-editor.webp" alt="Edytor tekstu w Karafy z linijkami oraz czasem początku i końca" width="888" height="768" loading="lazy" class="rounded-xl border border-gray-800 w-full h-auto" />
+          <figcaption class="text-sm text-gray-500 mt-2">Edytor: każda linijka ma czas początku i końca. Zapis aktualizuje też plik LRC.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <h2 class="text-2xl font-bold text-white mb-3">Częste pytania</h2>
+        <h3 class="text-lg font-semibold text-white mt-4 mb-1">Czy LRC ma czas każdego słowa?</h3>
+        <p>Nie, plik LRC z Karafy ma czas każdej linijki, bo to format, który obsługuje najwięcej odtwarzaczy. Podświetlanie słowo po słowie dostajesz w plikach KFN i MP4.</p>
+        <h3 class="text-lg font-semibold text-white mt-4 mb-1">Czy potrzebuję gotowego tekstu?</h3>
+        <p>Nie. Karafy odczytuje tekst z nagrania i sam sprawdza go z opublikowanymi tekstami.</p>
+        <h3 class="text-lg font-semibold text-white mt-4 mb-1">Ile to kosztuje?</h3>
+        <p>Pierwsze 3 piosenki są za darmo, a eksport LRC jest dostępny także w wersji darmowej.</p>
+        <h3 class="text-lg font-semibold text-white mt-4 mb-1">Czy mogę z tego korzystać publicznie?</h3>
+        <p>Karafy służy do użytku prywatnego. Występy publiczne i użytek komercyjny wymagają zgody uprawnionych, szczegóły w <a href="/pl/terms.html" class="text-purple-400 hover:text-purple-300 underline">regulaminie</a>.</p>
+      </section>
+
+      <section class="bg-gray-900 border border-gray-800 rounded-2xl p-6 text-center">
+        <h2 class="text-2xl font-bold text-white mb-2">Zrób LRC do swojej piosenki</h2>
+        <p class="text-gray-400 mb-5">Windows 10/11 · 3 piosenki za darmo · bez zakładania konta</p>
+        <a href="https://github.com/mrdevpl/karafy-releases/releases/latest/download/Karafy-win-Setup.exe" class="inline-block bg-purple-600 hover:bg-purple-500 text-white font-semibold px-8 py-3 rounded-xl transition">Pobierz Karafy</a>
+        <p class="text-sm text-gray-500 mt-4">Zobacz też: <a href="/pl/mp3-do-kfn.html" class="text-purple-400 hover:text-purple-300 underline">konwersja MP3 do KFN</a></p>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="border-t border-gray-800 py-10 px-6 text-center text-sm text-gray-400">
+    <p class="mb-2">Karafy · Windows 10/11 · Stworzone z ❤️ i Whisper AI</p>
+    <p class="mb-2">
+      <a href="/pl/terms.html" class="hover:text-white transition">Regulamin</a>
+      <span class="text-gray-600 mx-2">·</span>
+      <a href="/pl/refunds.html" class="hover:text-white transition">Zwroty</a>
+      <span class="text-gray-600 mx-2">·</span>
+      <a href="/pl/privacy.html" class="hover:text-white transition">Prywatność</a>
+      <span class="text-gray-600 mx-2">·</span>
+      <a href="/lrc-file-synced-lyrics.html" hreflang="en" class="hover:text-white transition">English</a>
+    </p>
+    <p class="mb-2">
+      Pomoc: <a href="mailto:support@karafy.app" class="hover:text-white transition">support@karafy.app</a>
+      <span class="text-gray-600 mx-2">·</span>
+      Naruszenia praw autorskich: <a href="mailto:copyright@karafy.app" class="hover:text-white transition">copyright@karafy.app</a>
+    </p>
+    <p class="mb-2">
+      Partner: <a href="https://kryminalnezagadki.pl/" class="hover:text-white transition"><img src="/img/partners/kryminalne-zagadki.png" alt="" width="20" height="20" style="display:inline-block;vertical-align:-5px;margin-right:4px;border-radius:9999px" loading="lazy">Kryminalne Zagadki</a>
+      <span class="text-gray-600 mx-2">·</span>
+      Blog autora: <a href="https://mrdev.pl/" class="hover:text-white transition"><img src="/img/partners/mrdev.png" alt="" width="20" height="20" style="display:inline-block;vertical-align:-5px;margin-right:4px;border-radius:9999px" loading="lazy">mrdev.pl</a>
+    </p>
+    <p class="mb-3">
+      <a href="https://www.facebook.com/karafyapp" aria-label="Karafy na Facebooku" title="Karafy na Facebooku" rel="me" class="inline-block mx-2 text-gray-400 hover:text-white transition"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a>
+      <a href="https://www.instagram.com/karafyapp/" aria-label="Karafy na Instagramie" title="Karafy na Instagramie" rel="me" class="inline-block mx-2 text-gray-400 hover:text-white transition"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.03.084c-1.277.06-2.149.264-2.91.563a5.874 5.874 0 0 0-2.124 1.388 5.878 5.878 0 0 0-1.38 2.127C.321 4.926.12 5.8.064 7.076.008 8.354-.005 8.764.001 12.023c.007 3.259.021 3.667.083 4.947.061 1.277.264 2.149.563 2.911.308.789.72 1.457 1.388 2.123a5.872 5.872 0 0 0 2.129 1.38c.763.295 1.636.496 2.913.552 1.278.056 1.689.069 4.947.063 3.257-.007 3.668-.021 4.947-.082 1.28-.06 2.147-.265 2.91-.563a5.881 5.881 0 0 0 2.123-1.388 5.881 5.881 0 0 0 1.38-2.129c.295-.763.496-1.636.551-2.912.056-1.28.07-1.69.063-4.948-.006-3.258-.02-3.667-.081-4.947-.06-1.28-.264-2.148-.564-2.911a5.892 5.892 0 0 0-1.387-2.123 5.857 5.857 0 0 0-2.128-1.38C19.074.322 18.202.12 16.924.066 15.647.009 15.236-.006 11.977 0 8.718.008 8.31.021 7.03.084m.14 21.693c-1.17-.05-1.805-.245-2.228-.408a3.736 3.736 0 0 1-1.382-.895 3.695 3.695 0 0 1-.9-1.378c-.165-.423-.363-1.058-.417-2.228-.06-1.264-.072-1.644-.08-4.848-.006-3.204.006-3.583.061-4.848.05-1.169.246-1.805.408-2.228.216-.561.477-.96.895-1.382a3.705 3.705 0 0 1 1.379-.9c.423-.165 1.057-.361 2.227-.417 1.265-.06 1.644-.072 4.848-.08 3.203-.006 3.583.006 4.85.062 1.168.05 1.804.244 2.227.408.56.216.96.475 1.382.895.421.42.681.817.9 1.378.165.422.362 1.056.417 2.227.06 1.265.074 1.645.08 4.848.005 3.203-.006 3.583-.061 4.848-.051 1.17-.245 1.805-.408 2.23-.216.56-.477.96-.896 1.38a3.705 3.705 0 0 1-1.378.9c-.422.165-1.058.362-2.226.418-1.266.06-1.645.072-4.85.079-3.204.007-3.582-.006-4.848-.06m9.783-16.192a1.44 1.44 0 1 0 1.437-1.442 1.44 1.44 0 0 0-1.437 1.442M5.839 12.012a6.161 6.161 0 1 0 12.323-.024 6.162 6.162 0 0 0-12.323.024M8 12.008A4 4 0 1 1 12.008 16 4 4 0 0 1 8 12.008"/></svg></a>
+    </p>
+    <p class="text-gray-500">GemuStudio Krzysztof Owsiany · Oporówko 10, 64-120 Krzemieniewo · NIP 686-154-98-83 · Płatności obsługuje Stripe</p>
+  </footer>
+  <script>
+    document.addEventListener('click', e => {
+      const link = e.target.closest && e.target.closest('a[href*="Karafy-win-Setup.exe"]');
+      if (!link) return;
+      try {
+        window.posthog?.capture?.('download_click',
+          { page: location.pathname, lang: document.documentElement.lang }, { transport: 'sendBeacon' });
+      } catch {}
+    });
+  </script>
+</body>
+</html>

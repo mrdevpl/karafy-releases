@@ -244,4 +244,64 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://karafy.app/karaoke-on-tv.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/karaoke-on-tv.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/karaoke-na-telewizorze.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/karaoke-on-tv.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/pl/karaoke-na-telewizorze.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/karaoke-on-tv.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/karaoke-na-telewizorze.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/karaoke-on-tv.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/backing-track-for-singing-practice.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/backing-track-for-singing-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/podklad-do-nauki-spiewu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/backing-track-for-singing-practice.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/pl/podklad-do-nauki-spiewu.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/backing-track-for-singing-practice.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/podklad-do-nauki-spiewu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/backing-track-for-singing-practice.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/lrc-file-synced-lyrics.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/lrc-file-synced-lyrics.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/plik-lrc-tekst-piosenki.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/lrc-file-synced-lyrics.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/pl/plik-lrc-tekst-piosenki.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/lrc-file-synced-lyrics.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/plik-lrc-tekst-piosenki.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/lrc-file-synced-lyrics.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
