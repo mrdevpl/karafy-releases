@@ -20,6 +20,7 @@
 ## Guides
 
 - [How to make karaoke from a song on your PC](https://karafy.app/how-to-make-karaoke.html)
+- [New Year's Eve karaoke at home](https://karafy.app/new-years-eve-karaoke.html)
 - [Karaoke software for PC: karaoke at home on Windows](https://karafy.app/karaoke-software-for-pc.html)
 - [MP3 to KFN converter](https://karafy.app/mp3-to-kfn.html)
 - [How to remove vocals from a song for karaoke](https://karafy.app/remove-vocals-for-karaoke.html)
@@ -38,6 +39,7 @@
 
 - [Polish version of the site](https://karafy.app/pl/)
 - [Jak zrobić karaoke z piosenki na komputerze](https://karafy.app/pl/jak-zrobic-karaoke.html)
+- [Karaoke na Sylwestra w domu](https://karafy.app/pl/karaoke-na-sylwestra.html)
 - [Program do karaoke na komputer](https://karafy.app/pl/program-do-karaoke-na-komputer.html)
 - [Konwerter MP3 do KFN](https://karafy.app/pl/mp3-do-kfn.html)
 - [Jak usunąć wokal z piosenki](https://karafy.app/pl/usuwanie-wokalu-z-piosenki.html)

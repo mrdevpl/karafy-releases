@@ -224,4 +224,24 @@
     <priority>0.6</priority>
   </url>
 
+  <url>
+    <loc>https://karafy.app/new-years-eve-karaoke.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/new-years-eve-karaoke.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/karaoke-na-sylwestra.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/new-years-eve-karaoke.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
+  <url>
+    <loc>https://karafy.app/pl/karaoke-na-sylwestra.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://karafy.app/new-years-eve-karaoke.html"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://karafy.app/pl/karaoke-na-sylwestra.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://karafy.app/new-years-eve-karaoke.html"/>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+
 </urlset>
